@@ -373,35 +373,6 @@ h2 {
   line-height: 1.3;
 }
 
-.venue-card--placeholder {
-  border-style: dashed;
-  background: var(--bg-soft);
-  cursor: default;
-}
-
-.venue-card--placeholder:hover {
-  transform: none;
-  box-shadow: none;
-}
-
-.venue-placeholder-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #fff;
-  border: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--muted-2);
-}
-
-.venue-card--placeholder .venue-card-name {
-  color: var(--muted-2);
-  font-weight: 600;
-  font-style: italic;
-}
-
 /* Fullständiga verksamhetskort (verksamheter.html) */
 .venue-full-card {
   display: flex;
@@ -1783,20 +1754,6 @@ details[open] .safety-summary-chevron { transform: rotate(180deg); }
   font-size: 14px;
   color: var(--muted);
   line-height: 1.6;
-}
-
-.placeholder-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--muted-2);
-  background: var(--bg-soft);
-  border: 1px dashed var(--line);
-  padding: 8px 14px;
-  border-radius: 999px;
-  margin-bottom: 28px;
 }
 
 /* ══════════════════════════════════════════════
