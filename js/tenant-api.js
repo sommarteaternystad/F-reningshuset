@@ -50,3 +50,7 @@ function fhApiReportDeviation(token, text, imageBase64, imageName) {
     imageName: imageName || null
   });
 }
+
+function fhApiSubscribeNewsletter(email, forening) {
+  return fhApiCall({ action: 'subscribeNewsletter', email: email, forening: forening || '' });
+}

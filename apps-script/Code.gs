@@ -61,11 +61,17 @@
       liknande. Status börjar som "Ny" — skriv "PÅGÅENDE" eller "LÖST"
       i Status-kolumnen. Ligger under Regler på hemsidan — skilt från
       felanmälan, som numera sker direkt i Reduca.)
+
+   NYHETSBREV: anmälningar från den publika sidan nyhetsbrev.html
+   skrivs INTE till det här kalkylarket, utan till ett eget separat
+   kalkylark (se NEWSLETTER_SHEET_ID nedan) — första fliken där får
+   kolumnerna Datum | E-post | Förening.
    ───────────────────────────────────────────────────────────── */
 
 var NOTIFY_EMAIL = 'info@sommarteaternystad.com'; // hit skickas ett mejl vid nya förslag
 var SESSION_HOURS = 6; // hur länge en inloggning gäller innan man behöver logga in igen
 var DRIVE_FOLDER_NAME = 'Föreningshuset – Inskickat material';
+var NEWSLETTER_SHEET_ID = '1c1A8dLRbjz0abc7VcWy4sNfBUSXduF33nCQJIP0-i6E'; // "Nyhetsbrev - kontaktuppgifter"
 
 function doPost(e) {
   var body;
@@ -82,6 +88,7 @@ function doPost(e) {
   if (action === 'submitContent') return submitContent_(body.token, body.type, body.text, body.imageBase64, body.imageName);
   if (action === 'reportDeviation') return reportDeviation_(body.token, body.text, body.imageBase64, body.imageName);
   if (action === 'getNews') return jsonOut_({ ok: true, news: readNews_(true) });
+  if (action === 'subscribeNewsletter') return subscribeNewsletter_(body.email, body.forening);
 
   return jsonOut_({ ok: false, error: 'Okänd åtgärd' });
 }
@@ -298,6 +305,33 @@ function readNews_(publicOnly) {
     // Fliken "Nyheter" finns inte ännu — visa bara en tom lista tills den skapas.
   }
   return news;
+}
+
+/* ── Nyhetsbrev (publik anmälan, kräver ingen inloggning) ────────── */
+
+function subscribeNewsletter_(email, forening) {
+  email = String(email || '').trim().toLowerCase();
+  if (!email || email.indexOf('@') === -1 || email.indexOf('.') === -1) {
+    return jsonOut_({ ok: false, error: 'Ange en giltig e-postadress.' });
+  }
+
+  var sheet = SpreadsheetApp.openById(NEWSLETTER_SHEET_ID).getSheets()[0];
+  var rows = sheet.getDataRange().getValues();
+
+  if (rows.length === 0 || !String(rows[0][0] || '').trim()) {
+    sheet.getRange(1, 1, 1, 3).setValues([['Datum', 'E-post', 'Förening']]);
+    rows = sheet.getDataRange().getValues();
+  }
+
+  for (var i = 1; i < rows.length; i++) {
+    if (String(rows[i][1] || '').trim().toLowerCase() === email) {
+      if (forening) sheet.getRange(i + 1, 3).setValue(forening);
+      return jsonOut_({ ok: true });
+    }
+  }
+
+  sheet.appendRow([new Date(), email, forening || '']);
+  return jsonOut_({ ok: true });
 }
 
 /* ── Hjälpfunktioner ──────────────────────────────────────────── */
