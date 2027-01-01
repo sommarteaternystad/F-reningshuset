@@ -110,7 +110,7 @@ function fhInitBookingForm() {
     }
 
     var mailto =
-      'mailto:sommarteatern@sommarteaternystad.com' +
+      'mailto:info@kfumystad.se' +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(bodyLines.join('\n'));
 

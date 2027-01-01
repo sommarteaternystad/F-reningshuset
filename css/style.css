@@ -419,6 +419,93 @@ h2 {
 }
 
 /* ══════════════════════════════════════════════
+   LOKALER (publik sida lokaler.html)
+══════════════════════════════════════════════ */
+
+.room-feature-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.room-feature-card .card-icon { margin-bottom: 16px; }
+
+.room-feature-meta {
+  display: inline-block;
+  width: fit-content;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted-2);
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.room-feature-card h3 {
+  margin: 0 0 10px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.room-feature-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════════════
+   LÄGENHETER (publik sida lagenheter.html)
+══════════════════════════════════════════════ */
+
+.apartment-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.apartment-photo {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.apartment-body { padding: 26px 28px 28px; }
+
+.apartment-body h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.apartment-meta {
+  font-size: 13px;
+  color: var(--muted-2);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.apartment-body p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════════════
    CARDS / BENTO
 ══════════════════════════════════════════════ */
 
